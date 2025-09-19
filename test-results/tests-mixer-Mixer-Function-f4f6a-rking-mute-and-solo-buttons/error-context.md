@@ -2,58 +2,21 @@
 
 ```yaml
 - generic [ref=e3]:
-  - link "Skip to main content" [ref=e4] [cursor=pointer]:
-    - /url: "#main-content"
-  - banner "Main navigation" [ref=e5]:
-    - navigation "Main navigation" [ref=e7]:
-      - generic [ref=e8]:
-        - generic [ref=e9]:
-          - generic [ref=e11]: BF
-          - heading "BeatForge Pro" [level=1] [ref=e12]
-        - tablist "Application sections" [ref=e13]:
-          - tab "Beat pads section - trigger drum samples" [ref=e14]:
-            - generic [ref=e15]:
-              - generic [ref=e16]: 🥁
-              - generic [ref=e17]: Pads
-              - generic [ref=e18]: "1"
-          - tab "Sequencer section - create and edit patterns" [ref=e19]:
-            - generic [ref=e20]:
-              - generic [ref=e21]: 🎵
-              - generic [ref=e22]: Sequencer
-              - generic [ref=e23]: "2"
-          - tab "Mixer section - adjust levels and effects" [active] [selected] [ref=e24]:
-            - generic [ref=e25]:
-              - generic [ref=e26]: 🎚️
-              - generic [ref=e27]: Mixer
-              - generic [ref=e28]: "3"
-        - button "Open settings menu" [ref=e29]:
-          - img
-  - main "Main application content" [ref=e32]:
-    - generic [ref=e35]:
-      - heading "Coming Soon" [level=2] [ref=e36]
-      - paragraph [ref=e37]: This feature is under development
-  - contentinfo "Audio transport controls" [ref=e38]:
-    - toolbar "Audio transport controls" [ref=e41]:
-      - group "Playback controls" [ref=e42]:
-        - button "Start playback" [disabled]:
-          - img: play_arrow
-        - button "Start recording" [disabled]:
-          - img: fiber_manual_record
-      - group "Tempo controls" [ref=e43]:
-        - generic [ref=e44]: BPM
-        - generic [ref=e45]:
-          - 'generic "Current tempo: 120 beats per minute" [ref=e46]': "120"
-          - 'button "Tap tempo. Current: 120 BPM" [disabled]':
-            - generic: TAP
-        - slider [disabled] [ref=e48]: "120"
-      - group "Swing control" [ref=e49]:
-        - generic [ref=e50]: Swing
-        - generic [ref=e51]: 50%
-        - slider [disabled] [ref=e53]: "50"
-      - group "Metronome controls" [ref=e54]:
-        - generic:
-          - button "Click" [disabled]:
-            - generic:
-              - img: volume_off
-              - generic: Click
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]:
+      - generic [ref=e8]: This site can’t be reached
+    - paragraph [ref=e9]:
+      - strong [ref=e10]: localhost
+      - text: refused to connect.
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: "Try:"
+      - list [ref=e13]:
+        - listitem [ref=e14]: Checking the connection
+        - listitem [ref=e15]:
+          - link "Checking the proxy and the firewall" [ref=e16] [cursor=pointer]:
+            - /url: "#buttons"
+    - generic [ref=e17]: ERR_CONNECTION_REFUSED
+  - generic [ref=e18]:
+    - button "Reload" [ref=e20] [cursor=pointer]
+    - button "Details" [ref=e21] [cursor=pointer]
 ```

@@ -1,29 +1,188 @@
-/* Temporarily commented out for testing
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-*/
+@import 'tailwindcss';
+/* Angular Material theme - Using dark theme */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-/* Angular Material theme - temporarily commented out for testing
-@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
-*/
+@keyframes padPress {
+  from { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4); }
+  to { transform: scale(0.95); box-shadow: 0 0 0 8px rgba(255, 107, 53, 0); }
+}
 
-/* Global styles for BeatForge Pro */
+@keyframes padRelease {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+
+/* Custom MPC-inspired Material theme overrides */
 :root {
-  --mpc-dark: #1a1a1a;
+  /* MPC Color Palette */
+  --mpc-dark: #0a0a0a;
+  --mpc-darker: #161616;
   --mpc-medium: #2d2d2d;
   --mpc-light: #404040;
+  --mpc-lighter: #5a5a5a;
   --mpc-accent: #ff6b35;
+  --mpc-accent-dark: #e55520;
+  --mpc-accent-light: #ff8a60;
   --mpc-blue: #4fc3f7;
   --mpc-green: #66bb6a;
+  --mpc-red: #f44336;
+  --mpc-yellow: #ffca28;
+
+  /* Material Design overrides for dark theme */
+  --mat-sys-primary: var(--mpc-accent);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: var(--mpc-accent-dark);
+  --mat-sys-on-primary-container: #ffffff;
+
+  --mat-sys-secondary: var(--mpc-blue);
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #1976d2;
+  --mat-sys-on-secondary-container: #ffffff;
+
+  --mat-sys-surface: var(--mpc-medium);
+  --mat-sys-on-surface: #ffffff;
+  --mat-sys-surface-variant: var(--mpc-light);
+  --mat-sys-on-surface-variant: #e0e0e0;
+
+  --mat-sys-background: var(--mpc-dark);
+  --mat-sys-on-background: #ffffff;
+
+  --mat-sys-error: var(--mpc-red);
+  --mat-sys-on-error: #ffffff;
+
+  /* Custom shadows and effects */
+  --mpc-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --mpc-shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --mpc-shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --mpc-shadow-glow: 0 0 20px rgba(255, 107, 53, 0.3);
+
+  /* Typography */
+  --mpc-font-mono: 'Roboto Mono', 'Monaco', 'Consolas', monospace;
+}
+
+/* Global base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  font-size: 16px;
 }
 
 body {
   margin: 0;
-  font-family: 'Roboto', sans-serif;
-  background-color: var(--mpc-dark);
-  color: white;
+  height: 100%;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--mpc-dark) 0%, var(--mpc-darker) 100%);
+  color: #ffffff;
   overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material Design Component Overrides */
+.mat-mdc-button {
+  --mdc-text-button-label-text-color: #ffffff;
+  --mdc-text-button-hover-state-layer-color: var(--mpc-accent);
+  --mdc-text-button-pressed-state-layer-color: var(--mpc-accent);
+  --mdc-text-button-focus-state-layer-color: var(--mpc-accent);
+}
+
+.mat-mdc-raised-button {
+  --mdc-filled-button-container-color: var(--mpc-accent);
+  --mdc-filled-button-label-text-color: #ffffff;
+  --mdc-filled-button-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+}
+
+.mat-mdc-fab {
+  --mdc-fab-container-color: var(--mpc-accent);
+  --mdc-fab-label-text-color: #ffffff;
+  --mdc-fab-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+}
+
+.mat-mdc-icon-button {
+  --mdc-icon-button-state-layer-color: var(--mpc-accent);
+  --mat-icon-button-ripple-color: var(--mpc-accent);
+}
+
+.mat-mdc-slider {
+  --mdc-slider-active-track-color: var(--mpc-accent);
+  --mdc-slider-inactive-track-color: var(--mpc-light);
+  --mdc-slider-handle-color: var(--mpc-accent);
+  --mdc-slider-hover-handle-color: var(--mpc-accent-light);
+  --mdc-slider-focus-handle-color: var(--mpc-accent-light);
+  --mdc-slider-pressed-handle-color: var(--mpc-accent-dark);
+}
+
+.mat-mdc-button-toggle {
+  --mat-button-toggle-background-color: var(--mpc-medium);
+  --mat-button-toggle-text-color: #ffffff;
+  --mat-button-toggle-selected-background-color: var(--mpc-accent);
+  --mat-button-toggle-selected-text-color: #ffffff;
+  --mat-button-toggle-ripple-color: var(--mpc-accent);
+}
+
+.mat-mdc-tooltip {
+  --mdc-plain-tooltip-container-color: var(--mpc-medium);
+  --mdc-plain-tooltip-supporting-text-color: #ffffff;
+}
+
+.mat-mdc-menu-panel {
+  --mat-menu-container-color: var(--mpc-medium) !important;
+  background: var(--mpc-medium) !important;
+  border: 1px solid var(--mpc-light);
+  box-shadow: var(--mpc-shadow-strong);
+}
+
+.mat-mdc-menu-item {
+  --mat-menu-item-label-text-color: #ffffff;
+  --mat-menu-item-hover-state-layer-color: var(--mpc-accent);
+  --mat-menu-item-focus-state-layer-color: var(--mpc-accent);
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mpc-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mpc-light);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mpc-accent);
+}
+
+/* Custom utility classes */
+.bg-mpc-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.text-shadow-glow {
+  text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+}
+
+.border-glow {
+  border: 1px solid var(--mpc-accent);
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+}
+
+.glass-effect {
+  background: rgba(45, 45, 45, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* High contrast mode */
@@ -32,18 +191,60 @@ body {
     --mpc-dark: #000000;
     --mpc-medium: #ffffff;
     --mpc-light: #ffffff;
+    --mpc-accent: #ffff00;
   }
 
   body {
-    background-color: var(--mpc-dark);
+    background: var(--mpc-dark);
     color: var(--mpc-medium);
+  }
+
+  .mat-mdc-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-fab {
+    border: 2px solid currentColor;
   }
 }
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .animate-pad-press,
-  .animate-pad-release {
+  .animate-pad-release,
+  .animate-pulse,
+  .animate-spin {
     animation: none !important;
   }
 }
+
+/* Focus indicators for keyboard navigation */
+.mat-mdc-button:focus,
+.mat-mdc-raised-button:focus,
+.mat-mdc-fab:focus,
+.mat-mdc-icon-button:focus {
+  outline: 2px solid var(--mpc-accent);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none;
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

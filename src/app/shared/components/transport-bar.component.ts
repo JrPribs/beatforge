@@ -182,8 +182,16 @@ export interface TransportState {
   `,
   styles: [`
     .transport-bar {
-      @apply flex items-center gap-6 p-4 bg-gray-900 border-gray-700;
-      @apply shadow-lg backdrop-blur-sm;
+      @apply flex items-center gap-6 p-4 border-gray-600;
+      @apply shadow-2xl backdrop-blur-md;
+      background: linear-gradient(135deg,
+        var(--mpc-medium) 0%,
+        var(--mpc-dark) 50%,
+        var(--mpc-medium) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 -4px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
       min-height: 80px;
     }
 
@@ -274,8 +282,21 @@ export interface TransportState {
 
     .tap-tempo-btn {
       @apply text-xs px-2 py-1 min-w-0 h-8;
-      @apply bg-orange-600 hover:bg-orange-500 text-white;
-      @apply transition-colors duration-200;
+      @apply text-white transition-all duration-200;
+      background: var(--mpc-accent);
+      border: 1px solid var(--mpc-accent-light);
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+
+      &:hover {
+        background: var(--mpc-accent-light);
+        box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        background: var(--mpc-accent-dark);
+        transform: translateY(0);
+      }
     }
 
     .bpm-slider,
@@ -284,16 +305,26 @@ export interface TransportState {
     }
 
     .metronome-toggle {
-      @apply flex items-center gap-2 px-3 py-2;
-      @apply bg-gray-800 border border-gray-600 rounded;
-      @apply transition-all duration-200;
+      @apply flex items-center gap-2 px-3 py-2 rounded;
+      @apply transition-all duration-300;
+      background: var(--mpc-light);
+      border: 1px solid var(--mpc-lighter);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+      &:hover {
+        background: var(--mpc-lighter);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
 
       &[aria-pressed="true"] {
-        @apply bg-green-600 border-green-500 text-white;
+        background: var(--mpc-green);
+        border: 1px solid #4caf50;
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 187, 106, 0.4);
       }
 
       mat-icon {
-        @apply text-lg;
+        @apply text-lg transition-all duration-200;
       }
     }
 

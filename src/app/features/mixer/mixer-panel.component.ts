@@ -27,6 +27,7 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
           <div class="channel-strip bg-gray-800 p-3 rounded-lg border border-gray-700 min-w-[120px]">
             <!-- Channel Header -->
             <div class="channel-header mb-4">
+              <label class="channel-label text-xs text-gray-300 mb-1 block text-center">{{ channel.name }}</label>
               <input
                 type="text"
                 [value]="channel.name"
@@ -82,8 +83,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="channel.highEq"
-                    (valueChange)="onEqChange(channel.id, 'high', $event)"
+                    [ngModel]="channel.highEq"
+                    (ngModelChange)="onEqChange(channel.id, 'high', $event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.highEq) }}</div>
@@ -103,8 +104,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="channel.midEq"
-                    (valueChange)="onEqChange(channel.id, 'mid', $event)"
+                    [ngModel]="channel.midEq"
+                    (ngModelChange)="onEqChange(channel.id, 'mid', $event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.midEq) }}</div>
@@ -124,8 +125,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="channel.lowEq"
-                    (valueChange)="onEqChange(channel.id, 'low', $event)"
+                    [ngModel]="channel.lowEq"
+                    (ngModelChange)="onEqChange(channel.id, 'low', $event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.lowEq) }}</div>
@@ -145,8 +146,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               >
                 <input
                   matSliderThumb
-                  [value]="channel.pan"
-                  (valueChange)="onPanChange(channel.id, $event)"
+                  [ngModel]="channel.pan"
+                  (ngModelChange)="onPanChange(channel.id, $event)"
                 />
               </mat-slider>
               <div class="text-xs text-center text-gray-400">{{ formatPan(channel.pan) }}</div>
@@ -183,8 +184,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               >
                 <input
                   matSliderThumb
-                  [value]="channel.volume"
-                  (valueChange)="onVolumeChange(channel.id, $event)"
+                  [ngModel]="channel.volume"
+                  (ngModelChange)="onVolumeChange(channel.id, $event)"
                 />
               </mat-slider>
               <div class="text-xs text-center text-gray-400">{{ formatVolumeDb(channel.volume) }}</div>
@@ -229,8 +230,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
             >
               <input
                 matSliderThumb
-                [value]="master().volume"
-                (valueChange)="onMasterVolumeChange($event)"
+                [ngModel]="master().volume"
+                (ngModelChange)="onMasterVolumeChange($event)"
               />
             </mat-slider>
             <div class="text-xs text-center text-gray-400 mt-1">{{ formatVolumeDb(master().volume) }}</div>
@@ -262,8 +263,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="master().limiterThreshold"
-                    (valueChange)="onLimiterThresholdChange($event)"
+                    [ngModel]="master().limiterThreshold"
+                    (ngModelChange)="onLimiterThresholdChange($event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(master().limiterThreshold) }}</div>
@@ -297,8 +298,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="master().compressorRatio"
-                    (valueChange)="onCompressorRatioChange($event)"
+                    [ngModel]="master().compressorRatio"
+                    (ngModelChange)="onCompressorRatioChange($event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ master().compressorRatio.toFixed(1) }}:1</div>
@@ -317,8 +318,8 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
                 >
                   <input
                     matSliderThumb
-                    [value]="master().compressorThreshold"
-                    (valueChange)="onCompressorThresholdChange($event)"
+                    [ngModel]="master().compressorThreshold"
+                    (ngModelChange)="onCompressorThresholdChange($event)"
                   />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(master().compressorThreshold) }}</div>
