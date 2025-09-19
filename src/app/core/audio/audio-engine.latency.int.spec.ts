@@ -292,8 +292,8 @@ describe('AudioEngine Latency (Integration)', () => {
       await audioEngine.initialize();
 
       // Schedule a sequence of events
-      const scheduledTimes = [];
-      const actualTimes = [];
+      const scheduledTimes: number[] = [];
+      const actualTimes: number[] = [];
       const bpm = 120;
       const intervalMs = (60 / bpm / 4) * 1000; // 16th note intervals
 

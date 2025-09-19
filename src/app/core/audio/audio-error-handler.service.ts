@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { AudioError, AudioCapabilities, AudioDevice } from './types';
+import { AudioError, AudioCapabilities, AudioDevice, AudioFormat } from './types';
 
 /**
  * Audio error recovery strategies

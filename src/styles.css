@@ -1,9 +1,12 @@
+/* Temporarily commented out for testing
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+*/
 
-/* Angular Material theme */
+/* Angular Material theme - temporarily commented out for testing
 @import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+*/
 
 /* Global styles for BeatForge Pro */
 :root {

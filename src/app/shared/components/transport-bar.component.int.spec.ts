@@ -230,9 +230,9 @@ describe('TransportBarComponent (Integration)', () => {
       const swingControl = compiled.querySelector('[data-testid="swing-control"]') as HTMLElement;
 
       if (swingControl) {
-        const isSlider = swingControl.type === 'range';
+        const isSlider = (swingControl as HTMLInputElement).type === 'range';
         const isSelect = swingControl.tagName.toLowerCase() === 'select';
-        const isNumberInput = swingControl.type === 'number';
+        const isNumberInput = (swingControl as HTMLInputElement).type === 'number';
 
         expect(isSlider || isSelect || isNumberInput).toBe(true);
 
@@ -250,7 +250,7 @@ describe('TransportBarComponent (Integration)', () => {
       const metronomeControl = compiled.querySelector('[data-testid="metronome-control"]') as HTMLElement;
 
       if (metronomeControl) {
-        const isCheckbox = metronomeControl.type === 'checkbox';
+        const isCheckbox = (metronomeControl as HTMLInputElement).type === 'checkbox';
         const isButton = metronomeControl.tagName.toLowerCase() === 'button';
         const isToggle = metronomeControl.getAttribute('role') === 'switch';
 

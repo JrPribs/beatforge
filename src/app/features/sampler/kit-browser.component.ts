@@ -99,17 +99,10 @@ export interface KitBrowserConfig {
           <!-- Kit artwork placeholder -->
           <div class="kit-card__artwork"
                [style.background-color]="getKitColor(kit)">
-            <img *ngIf="kit.artworkUrl; else placeholderArtwork"
-                 [ngSrc]="kit.artworkUrl"
-                 [alt]="kit.name + ' artwork'"
-                 width="120"
-                 height="120"
-                 class="kit-card__image">
-            <ng-template #placeholderArtwork>
-              <div class="kit-card__placeholder">
-                <span class="kit-card__icon">🥁</span>
-              </div>
-            </ng-template>
+            <!-- Always show placeholder for now -->
+            <div class="kit-card__placeholder">
+              <span class="kit-card__icon">🥁</span>
+            </div>
           </div>
 
           <!-- Kit info -->

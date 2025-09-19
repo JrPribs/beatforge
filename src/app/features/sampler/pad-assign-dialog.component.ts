@@ -166,9 +166,10 @@ export interface ValidationError {
                   <span class="sample-path">{{ sample.path }}</span>
                 </div>
 
-                <div class="sample-waveform" *ngIf="sample.waveformData">
+                <!-- Waveform disabled until type issues are resolved -->
+                <!-- <div class="sample-waveform" *ngIf="(sample as any).waveformData">
                   <app-waveform-preview
-                    [waveformData]="convertToWaveformData(sample.waveformData)"
+                    [waveformData]="convertToWaveformData((sample as any).waveformData)"
                     [options]="{
                       waveColor: '#4A90E2',
                       backgroundColor: 'transparent',

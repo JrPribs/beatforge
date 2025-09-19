@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection, DOCUMENT } from '@angular/core';
 
 /**
  * Integration tests for ThemeService based on acceptance scenarios:
@@ -15,12 +15,13 @@ describe('ThemeService (Integration)', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideZonelessChangeDetection()
+        provideZonelessChangeDetection(),
+        { provide: DOCUMENT, useValue: globalThis.document }
         // ThemeService will be added when implemented
       ]
     });
 
-    document = TestBed.inject(Document);
+    document = TestBed.inject(DOCUMENT);
 
     // This will fail until ThemeService exists
     try {

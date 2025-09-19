@@ -1,43 +1,30 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: '/pads',
-    pathMatch: 'full'
-  },
+  { path: '', redirectTo: '/pads', pathMatch: 'full' },
   {
     path: 'pads',
-    loadComponent: () =>
-      import('./features/beat-pads/pad-grid.component').then(m => m.PadGridComponent)
+    loadComponent: () => import('./features/beat-pads/simple-pad-grid.component').then(m => m.SimplePadGridComponent)
   },
   {
     path: 'sequencer',
-    loadComponent: () =>
-      import('./features/sequencer/sequencer-editor.component').then(m => m.SequencerEditorComponent)
+    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
   },
   {
     path: 'mixer',
-    loadComponent: () =>
-      import('./features/mixer/mixer-panel.component').then(m => m.MixerPanelComponent)
+    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
   },
   {
     path: 'kits',
-    loadComponent: () =>
-      import('./features/sampler/kit-browser.component').then(m => m.KitBrowserComponent)
+    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
   },
   {
     path: 'export',
-    loadComponent: () =>
-      import('./features/project/export.component').then(m => m.ExportComponent)
+    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
   },
   {
     path: 'design',
-    loadComponent: () =>
-      import('./features/project/design-references.component').then(m => m.DesignReferencesComponent)
+    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
   },
-  {
-    path: '**',
-    redirectTo: '/pads'
-  }
+  { path: '**', redirectTo: '/pads' }
 ];

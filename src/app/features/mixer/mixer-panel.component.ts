@@ -72,17 +72,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="eq-control mb-2">
                 <label class="block text-xs text-gray-400 mb-1 text-center">HI</label>
                 <mat-slider
-                  [value]="channel.highEq"
                   [min]="-12"
                   [max]="12"
                   [step]="0.5"
                   [showTickMarks]="false"
                   [discrete]="true"
                   class="eq-slider"
-                  (valueChange)="onEqChange(channel.id, 'high', $event)"
                   [attr.aria-label]="'High EQ for channel ' + channel.name"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="channel.highEq"
+                    (valueChange)="onEqChange(channel.id, 'high', $event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.highEq) }}</div>
               </div>
@@ -91,17 +93,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="eq-control mb-2">
                 <label class="block text-xs text-gray-400 mb-1 text-center">MID</label>
                 <mat-slider
-                  [value]="channel.midEq"
                   [min]="-12"
                   [max]="12"
                   [step]="0.5"
                   [showTickMarks]="false"
                   [discrete]="true"
                   class="eq-slider"
-                  (valueChange)="onEqChange(channel.id, 'mid', $event)"
                   [attr.aria-label]="'Mid EQ for channel ' + channel.name"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="channel.midEq"
+                    (valueChange)="onEqChange(channel.id, 'mid', $event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.midEq) }}</div>
               </div>
@@ -110,17 +114,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="eq-control mb-2">
                 <label class="block text-xs text-gray-400 mb-1 text-center">LO</label>
                 <mat-slider
-                  [value]="channel.lowEq"
                   [min]="-12"
                   [max]="12"
                   [step]="0.5"
                   [showTickMarks]="false"
                   [discrete]="true"
                   class="eq-slider"
-                  (valueChange)="onEqChange(channel.id, 'low', $event)"
                   [attr.aria-label]="'Low EQ for channel ' + channel.name"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="channel.lowEq"
+                    (valueChange)="onEqChange(channel.id, 'low', $event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(channel.lowEq) }}</div>
               </div>
@@ -130,16 +136,18 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
             <div class="pan-section mb-4">
               <label class="block text-xs text-gray-400 mb-1 text-center">PAN</label>
               <mat-slider
-                [value]="channel.pan"
                 [min]="-100"
                 [max]="100"
                 [step]="1"
                 [showTickMarks]="false"
                 class="pan-slider"
-                (valueChange)="onPanChange(channel.id, $event)"
                 [attr.aria-label]="'Pan for channel ' + channel.name"
               >
-                <input matSliderThumb />
+                <input
+                  matSliderThumb
+                  [value]="channel.pan"
+                  (valueChange)="onPanChange(channel.id, $event)"
+                />
               </mat-slider>
               <div class="text-xs text-center text-gray-400">{{ formatPan(channel.pan) }}</div>
             </div>
@@ -166,16 +174,18 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
             <div class="volume-section">
               <label class="block text-xs text-gray-400 mb-1 text-center">VOL</label>
               <mat-slider
-                [value]="channel.volume"
                 [min]="0"
                 [max]="100"
                 [step]="1"
                 [showTickMarks]="false"
                 class="volume-slider"
-                (valueChange)="onVolumeChange(channel.id, $event)"
                 [attr.aria-label]="'Volume for channel ' + channel.name"
               >
-                <input matSliderThumb />
+                <input
+                  matSliderThumb
+                  [value]="channel.volume"
+                  (valueChange)="onVolumeChange(channel.id, $event)"
+                />
               </mat-slider>
               <div class="text-xs text-center text-gray-400">{{ formatVolumeDb(channel.volume) }}</div>
             </div>
@@ -210,16 +220,18 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
             </div>
 
             <mat-slider
-              [value]="master().volume"
               [min]="0"
               [max]="100"
               [step]="1"
               [showTickMarks]="false"
               class="master-volume-slider"
-              (valueChange)="onMasterVolumeChange($event)"
               aria-label="Master volume"
             >
-              <input matSliderThumb />
+              <input
+                matSliderThumb
+                [value]="master().volume"
+                (valueChange)="onMasterVolumeChange($event)"
+              />
             </mat-slider>
             <div class="text-xs text-center text-gray-400 mt-1">{{ formatVolumeDb(master().volume) }}</div>
           </div>
@@ -240,17 +252,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="limiter-threshold">
                 <label class="block text-xs text-gray-400 mb-1">Threshold</label>
                 <mat-slider
-                  [value]="master().limiterThreshold"
                   [min]="-10"
                   [max]="0"
                   [step]="0.1"
                   [disabled]="!master().limiterEnabled"
                   [showTickMarks]="false"
                   class="limiter-threshold-slider"
-                  (valueChange)="onLimiterThresholdChange($event)"
                   aria-label="Limiter threshold"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="master().limiterThreshold"
+                    (valueChange)="onLimiterThresholdChange($event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(master().limiterThreshold) }}</div>
               </div>
@@ -273,17 +287,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="compressor-ratio">
                 <label class="block text-xs text-gray-400 mb-1">Ratio</label>
                 <mat-slider
-                  [value]="master().compressorRatio"
                   [min]="1"
                   [max]="10"
                   [step]="0.1"
                   [disabled]="!master().compressorEnabled"
                   [showTickMarks]="false"
                   class="compressor-ratio-slider"
-                  (valueChange)="onCompressorRatioChange($event)"
                   aria-label="Compressor ratio"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="master().compressorRatio"
+                    (valueChange)="onCompressorRatioChange($event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ master().compressorRatio.toFixed(1) }}:1</div>
               </div>
@@ -291,17 +307,19 @@ import { MixerService, MixerChannel, MasterChannel } from '../../core/mixer/mixe
               <div class="compressor-threshold">
                 <label class="block text-xs text-gray-400 mb-1">Threshold</label>
                 <mat-slider
-                  [value]="master().compressorThreshold"
                   [min]="-20"
                   [max]="0"
                   [step]="0.1"
                   [disabled]="!master().compressorEnabled"
                   [showTickMarks]="false"
                   class="compressor-threshold-slider"
-                  (valueChange)="onCompressorThresholdChange($event)"
                   aria-label="Compressor threshold"
                 >
-                  <input matSliderThumb />
+                  <input
+                    matSliderThumb
+                    [value]="master().compressorThreshold"
+                    (valueChange)="onCompressorThresholdChange($event)"
+                  />
                 </mat-slider>
                 <div class="text-xs text-center text-gray-400">{{ formatDb(master().compressorThreshold) }}</div>
               </div>

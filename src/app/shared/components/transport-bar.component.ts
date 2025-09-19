@@ -113,11 +113,13 @@ export interface TransportState {
           [min]="60"
           [max]="200"
           [step]="1"
-          [value]="transportState().bpm"
           [attr.aria-label]="'Tempo control, ' + transportState().bpm + ' BPM'"
-          (input)="onBpmSliderChange($event)"
         >
-          <input matSliderThumb />
+          <input
+            matSliderThumb
+            [value]="transportState().bpm"
+            (input)="onBpmSliderChange($event)"
+          />
         </mat-slider>
       </div>
 
@@ -132,11 +134,13 @@ export interface TransportState {
           [min]="0"
           [max]="99"
           [step]="1"
-          [value]="transportState().swing"
           [attr.aria-label]="'Swing amount, ' + swingDisplayValue() + ' percent'"
-          (input)="onSwingSliderChange($event)"
         >
-          <input matSliderThumb />
+          <input
+            matSliderThumb
+            [value]="transportState().swing"
+            (input)="onSwingSliderChange($event)"
+          />
         </mat-slider>
       </div>
 
@@ -164,11 +168,13 @@ export interface TransportState {
               [min]="0"
               [max]="1"
               [step]="0.01"
-              [value]="transportState().metronomeVolume"
               [attr.aria-label]="'Metronome volume, ' + (transportState().metronomeVolume * 100) + ' percent'"
-              (input)="onMetronomeVolumeChange($event)"
             >
-              <input matSliderThumb />
+              <input
+                matSliderThumb
+                [value]="transportState().metronomeVolume"
+                (input)="onMetronomeVolumeChange($event)"
+              />
             </mat-slider>
           </div>
         }

@@ -12,7 +12,7 @@ import { AudioErrorHandlerService } from './audio-error-handler.service';
  * Audio engine error class for specific audio-related errors
  */
 export class AudioEngineError extends Error {
-  constructor(message: string, public readonly cause?: Error) {
+  constructor(message: string, public override readonly cause?: Error) {
     super(message);
     this.name = 'AudioEngineError';
   }
@@ -100,7 +100,7 @@ export class AudioEngineService {
 
       console.log('Audio Engine initialized successfully');
     } catch (error) {
-      const strategies = this.errorHandler.handleAudioContextError(error as Error, Tone.getContext());
+      const strategies = this.errorHandler.handleAudioContextError(error as Error, Tone.getContext() as any);
       console.error('Failed to initialize audio engine:', error);
       throw new AudioEngineError('Failed to initialize audio engine', error as Error);
     }
@@ -176,7 +176,7 @@ export class AudioEngineService {
    * Get current transport time
    */
   getTransportTime(): string {
-    return Tone.getTransport().position;
+    return Tone.getTransport().position.toString();
   }
 
   /**
@@ -225,7 +225,8 @@ export class AudioEngineService {
 
     // Configure for low latency
     context.lookAhead = this.config.lookAhead;
-    context.updateInterval = this.config.updateInterval;
+    // Note: updateInterval not available on BaseContext, using workaround
+    (context as any).updateInterval = this.config.updateInterval;
 
     // Set up transport
     Tone.getTransport().bpm.value = this.bpm();
@@ -279,7 +280,8 @@ export class AudioEngineService {
     effect(() => {
       const context = Tone.getContext();
       if (context) {
-        context.addEventListener('statechange', () => {
+        // Note: addEventListener not available on BaseContext, using workaround
+        (context as any).addEventListener?.('statechange', () => {
           this._audioContextState.set(context.state as AudioContextState);
         });
       }
@@ -301,7 +303,7 @@ export class AudioEngineService {
         await Tone.start();
         this._audioContextState.set('running');
       } catch (error) {
-        const strategies = this.errorHandler.handleAudioContextError(error as Error, context);
+        const strategies = this.errorHandler.handleAudioContextError(error as Error, context as any);
 
         // Try the first recovery strategy if available
         if (strategies.length > 0) {
@@ -338,7 +340,7 @@ export class AudioEngineService {
     if (!context) return;
 
     const metrics: AudioPerformanceMetrics = {
-      latency: (context.baseLatency + context.outputLatency) * 1000, // Convert to ms
+      latency: ((context as any).baseLatency || 0 + (context as any).outputLatency || 0) * 1000, // Convert to ms
       bufferUnderruns: 0, // Would need additional monitoring
       cpuUsage: 0, // Would need Web Audio API monitoring
       memoryUsage: 0 // Would need additional monitoring

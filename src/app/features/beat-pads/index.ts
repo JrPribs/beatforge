@@ -3,7 +3,7 @@ export { PadButtonComponent } from './pad-button.component';
 export { PadGridComponent } from './pad-grid.component';
 
 // Types
-export {
+export type {
   PadConfiguration,
   AudioSample,
   TriggerEvent,
