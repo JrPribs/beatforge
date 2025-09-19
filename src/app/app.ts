@@ -2,10 +2,11 @@ import { Component, inject, signal, ChangeDetectionStrategy, effect } from '@ang
 import { Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SectionNavComponent } from './shared/components/section-nav.component';
+import { TransportBarContainer } from './shared/containers/transport-bar.container';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, SectionNavComponent],
+  imports: [CommonModule, RouterOutlet, SectionNavComponent, TransportBarContainer],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

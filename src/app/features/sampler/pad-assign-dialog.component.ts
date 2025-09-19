@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NgOptimizedImage } from '@angular/common';
 
 // Import the related models and services
 import { KitService, DrumKit, DrumSample } from '../../core/kits/kit.service';
@@ -849,7 +848,7 @@ export interface ValidationError {
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, NgOptimizedImage, WaveformPreviewComponent]
+  imports: [CommonModule, FormsModule, WaveformPreviewComponent]
 })
 export class PadAssignDialogComponent implements OnInit, OnDestroy {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;

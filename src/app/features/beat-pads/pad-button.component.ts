@@ -101,9 +101,10 @@ export class PadButtonComponent {
     return label.length > 6 ? label.substring(0, 6) : label;
   });
 
-  readonly ariaLabel = computed(() =>
-    `Pad ${this.config().id}: ${this.config().label}${this.config().sample ? ' - ' + this.config()?.sample?.name : ''}`
-  );
+  readonly ariaLabel = computed(() => {
+    const config = this.config();
+    return `Pad ${config.id}: ${config.label}${config.sample ? ' - ' + config.sample.name : ''}`;
+  });
 
   readonly velocityOpacity = computed(() => {
     if (!this.isTriggered()) return 0;

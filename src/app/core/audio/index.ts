@@ -21,6 +21,7 @@
 export { AudioEngineService, AudioEngineError } from './audio-engine.service';
 export { PadPlayerService } from './pad-player.service';
 export { AudioErrorHandlerService, type ErrorRecoveryStrategy } from './audio-error-handler.service';
+export { MetronomeService } from './metronome.service';
 
 // Type Definitions
 export type {

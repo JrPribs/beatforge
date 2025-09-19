@@ -27,16 +27,16 @@
 - Include exact absolute file paths in descriptions
 
 ## Phase 3.1: Setup
-- [ ] T001 Ensure Angular zoneless change detection configured in `/Users/john/ai-apps/beatforge/src/main.ts` (provideExperimentalZonelessChangeDetection).
-- [ ] T002 Install deps: `tone`, `@tonaljs/tonal`, `lodash`, `file-saver`. Update `/Users/john/ai-apps/beatforge/package.json`.
-- [ ] T003 Optionally add Firebase SDKs (`firebase`) for future cloud sync; no usage yet. Add env placeholders in `/Users/john/ai-apps/beatforge/src/environments/`.
-- [ ] T004 Configure Tailwind if missing: `/Users/john/ai-apps/beatforge/tailwind.config.js`; import in `/Users/john/ai-apps/beatforge/src/styles.css`.
-- [ ] T005 Add Angular ESLint; run `ng add @angular-eslint/schematics` and commit generated configs.
+- [x] T001 Ensure Angular zoneless change detection configured in `/Users/john/ai-apps/beatforge/src/main.ts` (provideExperimentalZonelessChangeDetection).
+- [x] T002 Install deps: `tone`, `@tonaljs/tonal`, `lodash`, `file-saver`. Update `/Users/john/ai-apps/beatforge/package.json`.
+- [x] T003 Optionally add Firebase SDKs (`firebase`) for future cloud sync; no usage yet. Add env placeholders in `/Users/john/ai-apps/beatforge/src/environments/`.
+- [x] T004 Configure Tailwind if missing: `/Users/john/ai-apps/beatforge/tailwind.config.js`; import in `/Users/john/ai-apps/beatforge/src/styles.css`.
+- [x] T005 Add Angular ESLint; run `ng add @angular-eslint/schematics` and commit generated configs.
 
 ## Phase 3.2: Tests First (TDD) — Integration tests from acceptance scenarios
 CRITICAL: Write tests and see them FAIL before implementing features.
-- [ ] T006 [P] Pad grid populated from selected kit and triggerable (click/keys) in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-grid.feature.int.spec.ts`.
-- [ ] T007 [P] Low-latency audible pad playback subjective check hook in `/Users/john/ai-apps/beatforge/src/app/core/audio/audio-engine.latency.int.spec.ts`.
+- [x] T006 [P] Pad grid populated from selected kit and triggerable (click/keys) in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-grid.feature.int.spec.ts`.
+- [x] T007 [P] Low-latency audible pad playback subjective check hook in `/Users/john/ai-apps/beatforge/src/app/core/audio/audio-engine.latency.int.spec.ts`.
 - [ ] T008 [P] Step sequencer adds hits, plays with BPM/time signature/quantize/swing in `/Users/john/ai-apps/beatforge/src/app/features/sequencer/sequencer.feature.int.spec.ts`.
 - [ ] T009 [P] AI drum pattern generate preview/accept flow placeholder (UX only) in `/Users/john/ai-apps/beatforge/src/app/features/sequencer/ai-drum.feature.int.spec.ts`.
 - [ ] T010 [P] AI melody generate respects scale/key settings placeholder (UX only) in `/Users/john/ai-apps/beatforge/src/app/features/keyboard/ai-melody.feature.int.spec.ts`.
@@ -50,39 +50,39 @@ CRITICAL: Write tests and see them FAIL before implementing features.
 
 ## Phase 3.3: Core Implementation (ONLY after tests are failing)
 Models (from spec Key Entities)
-- [ ] T018 [P] Create `Project` model in `/Users/john/ai-apps/beatforge/src/app/models/project.ts`.
-- [ ] T019 [P] Create `Kit` model in `/Users/john/ai-apps/beatforge/src/app/models/kit.ts`.
-- [ ] T020 [P] Create `Pad` model in `/Users/john/ai-apps/beatforge/src/app/models/pad.ts`.
-- [ ] T021 [P] Create `Sample` model in `/Users/john/ai-apps/beatforge/src/app/models/sample.ts`.
-- [ ] T022 [P] Create `Pattern` model in `/Users/john/ai-apps/beatforge/src/app/models/pattern.ts`.
-- [ ] T023 [P] Create `Track` model in `/Users/john/ai-apps/beatforge/src/app/models/track.ts`.
-- [ ] T024 [P] Create `Arrangement` model in `/Users/john/ai-apps/beatforge/src/app/models/arrangement.ts`.
-- [ ] T025 [P] Create `MixerChannel` model in `/Users/john/ai-apps/beatforge/src/app/models/mixer-channel.ts`.
-- [ ] T026 [P] Create `Effect` model in `/Users/john/ai-apps/beatforge/src/app/models/effect.ts`.
-- [ ] T027 [P] Create `AIRequest` model in `/Users/john/ai-apps/beatforge/src/app/models/ai-request.ts`.
-- [ ] T028 [P] Create `AIResult` model in `/Users/john/ai-apps/beatforge/src/app/models/ai-result.ts`.
+- [x] T018 [P] Create `Project` model in `/Users/john/ai-apps/beatforge/src/app/models/project.ts`.
+- [x] T019 [P] Create `Kit` model in `/Users/john/ai-apps/beatforge/src/app/models/kit.ts`.
+- [x] T020 [P] Create `Pad` model in `/Users/john/ai-apps/beatforge/src/app/models/pad.ts`.
+- [x] T021 [P] Create `Sample` model in `/Users/john/ai-apps/beatforge/src/app/models/sample.ts`.
+- [x] T022 [P] Create `Pattern` model in `/Users/john/ai-apps/beatforge/src/app/models/pattern.ts`.
+- [x] T023 [P] Create `Track` model in `/Users/john/ai-apps/beatforge/src/app/models/track.ts`.
+- [x] T024 [P] Create `Arrangement` model in `/Users/john/ai-apps/beatforge/src/app/models/arrangement.ts`.
+- [x] T025 [P] Create `MixerChannel` model in `/Users/john/ai-apps/beatforge/src/app/models/mixer-channel.ts`.
+- [x] T026 [P] Create `Effect` model in `/Users/john/ai-apps/beatforge/src/app/models/effect.ts`.
+- [x] T027 [P] Create `AIRequest` model in `/Users/john/ai-apps/beatforge/src/app/models/ai-request.ts`.
+- [x] T028 [P] Create `AIResult` model in `/Users/john/ai-apps/beatforge/src/app/models/ai-result.ts`.
 
 Services (single responsibility; signals where stateful)
-- [ ] T029 Implement `AudioEngineService` leveraging Tone.js in `/Users/john/ai-apps/beatforge/src/app/core/audio/audio-engine.service.ts`.
-- [ ] T030 Implement `KitService` to read `/Users/john/ai-apps/beatforge/public/assets/kits/index.json` and resolve default 4x4 maps in `/Users/john/ai-apps/beatforge/src/app/core/kits/kit.service.ts` (use lodash for mapping).
-- [ ] T031 Implement `PadPlayerService` to trigger pads with velocity in `/Users/john/ai-apps/beatforge/src/app/core/audio/pad-player.service.ts`.
-- [ ] T032 Implement `SequencerService` scheduling with quantize/swing in `/Users/john/ai-apps/beatforge/src/app/core/sequencer/sequencer.service.ts`.
-- [ ] T033 Implement `MixerService` with per-track volume/pan/mute/solo in `/Users/john/ai-apps/beatforge/src/app/core/mixer/mixer.service.ts`.
-- [ ] T034 Implement `ProjectStorageService` (localStorage) in `/Users/john/ai-apps/beatforge/src/app/core/project/project-storage.service.ts`.
-- [ ] T035 Implement `ExportService` to render loop to WAV/MP3 in `/Users/john/ai-apps/beatforge/src/app/core/export/export.service.ts`.
-- [ ] T036 Implement `UndoRedoService` generic history in `/Users/john/ai-apps/beatforge/src/app/core/history/undo-redo.service.ts`.
-- [ ] T037 Implement `AiService` interface with stub providers (disabled state) in `/Users/john/ai-apps/beatforge/src/app/core/ai/ai.service.ts`.
-- [ ] T038 Implement `ErrorService` for user-facing messages in `/Users/john/ai-apps/beatforge/src/app/shared/services/error.service.ts`.
+- [x] T029 Implement `AudioEngineService` leveraging Tone.js in `/Users/john/ai-apps/beatforge/src/app/core/audio/audio-engine.service.ts`.
+- [x] T030 Implement `KitService` to read `/Users/john/ai-apps/beatforge/public/assets/kits/index.json` and resolve default 4x4 maps in `/Users/john/ai-apps/beatforge/src/app/core/kits/kit.service.ts` (use lodash for mapping).
+- [x] T031 Implement `PadPlayerService` to trigger pads with velocity in `/Users/john/ai-apps/beatforge/src/app/core/audio/pad-player.service.ts`.
+- [x] T032 Implement `SequencerService` scheduling with quantize/swing in `/Users/john/ai-apps/beatforge/src/app/core/sequencer/sequencer.service.ts`.
+- [x] T033 Implement `MixerService` with per-track volume/pan/mute/solo in `/Users/john/ai-apps/beatforge/src/app/core/mixer/mixer.service.ts`.
+- [x] T034 Implement `ProjectStorageService` (localStorage) in `/Users/john/ai-apps/beatforge/src/app/core/project/project-storage.service.ts`.
+- [x] T035 Implement `ExportService` to render loop to WAV/MP3 in `/Users/john/ai-apps/beatforge/src/app/core/export/export.service.ts`.
+- [x] T036 Implement `UndoRedoService` generic history in `/Users/john/ai-apps/beatforge/src/app/core/history/undo-redo.service.ts`.
+- [x] T037 Implement `AiService` interface with stub providers (disabled state) in `/Users/john/ai-apps/beatforge/src/app/core/ai/ai.service.ts`.
+- [x] T038 Implement `ErrorService` for user-facing messages in `/Users/john/ai-apps/beatforge/src/app/shared/services/error.service.ts`.
 
 Components & Features
-- [ ] T039 Create `PadButtonComponent` in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-button.component.ts` (OnPush, signals, Tailwind).
-- [ ] T040 Create `PadGridComponent` in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-grid.component.ts` with 4x4 mapping and keyboard shortcuts.
-- [ ] T041 Create `TransportBarComponent` in `/Users/john/ai-apps/beatforge/src/app/shared/components/transport-bar.component.ts` (Play/Stop/Record/BPM/Swing/Metronome UI only).
-- [ ] T042 Create `SequencerEditorComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sequencer/sequencer-editor.component.ts` supporting step add/delete and resolution.
-- [ ] T043 Create `MixerPanelComponent` in `/Users/john/ai-apps/beatforge/src/app/features/mixer/mixer-panel.component.ts` for per-track controls.
-- [ ] T044 Create `KitBrowserComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sampler/kit-browser.component.ts` to select built-in kits.
-- [ ] T045 Create `PadAssignDialogComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sampler/pad-assign-dialog.component.ts` to swap pad sounds.
-- [ ] T046 Create `OnboardingOverlayComponent` in `/Users/john/ai-apps/beatforge/src/app/shared/components/onboarding-overlay.component.ts`.
+- [x] T039 Create `PadButtonComponent` in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-button.component.ts` (OnPush, signals, Tailwind).
+- [x] T040 Create `PadGridComponent` in `/Users/john/ai-apps/beatforge/src/app/features/beat-pads/pad-grid.component.ts` with 4x4 mapping and keyboard shortcuts.
+- [x] T041 Create `TransportBarComponent` in `/Users/john/ai-apps/beatforge/src/app/shared/components/transport-bar.component.ts` (Play/Stop/Record/BPM/Swing/Metronome UI only).
+- [x] T042 Create `SequencerEditorComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sequencer/sequencer-editor.component.ts` supporting step add/delete and resolution.
+- [x] T043 Create `MixerPanelComponent` in `/Users/john/ai-apps/beatforge/src/app/features/mixer/mixer-panel.component.ts` for per-track controls.
+- [x] T044 Create `KitBrowserComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sampler/kit-browser.component.ts` to select built-in kits.
+- [x] T045 Create `PadAssignDialogComponent` in `/Users/john/ai-apps/beatforge/src/app/features/sampler/pad-assign-dialog.component.ts` to swap pad sounds.
+- [x] T046 Create `OnboardingOverlayComponent` in `/Users/john/ai-apps/beatforge/src/app/shared/components/onboarding-overlay.component.ts`.
 
 Routing & Shell
 - [ ] T047 Add routes: `/pads`, `/sequencer`, `/mixer`, `/kits`, `/export` in `/Users/john/ai-apps/beatforge/src/app/app.routes.ts`.

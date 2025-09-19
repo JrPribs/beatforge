@@ -314,7 +314,7 @@ export class PadGridComponent implements OnInit, OnDestroy {
       tagName === 'input' ||
       tagName === 'textarea' ||
       tagName === 'select' ||
-      (tagName === 'button' && activeElement.closest('.pad-grid-container')) ||
+      (tagName === 'button' && !!activeElement.closest('.pad-grid-container')) ||
       activeElement.hasAttribute('contenteditable') ||
       type === 'text' ||
       type === 'email' ||

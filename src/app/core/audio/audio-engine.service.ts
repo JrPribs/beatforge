@@ -225,8 +225,8 @@ export class AudioEngineService {
 
     // Configure for low latency
     context.lookAhead = this.config.lookAhead;
-    // Note: updateInterval not available on BaseContext, using workaround
-    (context as any).updateInterval = this.config.updateInterval;
+    // Note: updateInterval not available on BaseContext, so we skip it
+    // (context as any).updateInterval = this.config.updateInterval;
 
     // Set up transport
     Tone.getTransport().bpm.value = this.bpm();
@@ -276,14 +276,14 @@ export class AudioEngineService {
       Tone.getTransport().bpm.value = bpm;
     });
 
-    // Monitor audio context state
+    // Monitor audio context state changes
     effect(() => {
       const context = Tone.getContext();
       if (context) {
-        // Note: addEventListener not available on BaseContext, using workaround
-        (context as any).addEventListener?.('statechange', () => {
+        // Set up a periodic check for context state changes since addEventListener isn't reliable
+        setInterval(() => {
           this._audioContextState.set(context.state as AudioContextState);
-        });
+        }, 1000);
       }
     });
   }

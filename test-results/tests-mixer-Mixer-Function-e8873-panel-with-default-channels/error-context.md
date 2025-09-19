@@ -1,0 +1,129 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner "Main navigation" [ref=e5]:
+      - navigation "Main navigation" [ref=e7]:
+        - generic [ref=e8]:
+          - generic [ref=e9]:
+            - generic [ref=e11]: BF
+            - heading "BeatForge Pro" [level=1] [ref=e12]
+          - tablist "Application sections" [ref=e13]:
+            - tab "Beat pads section - trigger drum samples" [active] [ref=e14]:
+              - generic [ref=e15]:
+                - generic [ref=e16]: 🥁
+                - generic [ref=e17]: Pads
+                - generic [ref=e18]: "1"
+            - tab "Sequencer section - create and edit patterns" [ref=e19]:
+              - generic [ref=e20]:
+                - generic [ref=e21]: 🎵
+                - generic [ref=e22]: Sequencer
+                - generic [ref=e23]: "2"
+            - tab "Mixer section - adjust levels and effects" [ref=e24]:
+              - generic [ref=e25]:
+                - generic [ref=e26]: 🎚️
+                - generic [ref=e27]: Mixer
+                - generic [ref=e28]: "3"
+          - button "Open settings menu" [ref=e29]:
+            - img
+    - main "Main application content" [ref=e32]:
+      - generic [ref=e35]:
+        - heading "BeatForge Pro - Beat Pads" [level=2] [ref=e36]
+        - paragraph [ref=e38]: Initializing audio system...
+        - generic [ref=e40]:
+          - button "Kick" [disabled] [ref=e41]:
+            - generic [ref=e42]: Kick
+            - generic [ref=e43]: •
+          - button "Snare" [disabled] [ref=e44]:
+            - generic [ref=e45]: Snare
+            - generic [ref=e46]: •
+          - button "HiHat" [disabled] [ref=e47]:
+            - generic [ref=e48]: HiHat
+            - generic [ref=e49]: •
+          - button "OpenHat" [disabled] [ref=e50]:
+            - generic [ref=e51]: OpenHat
+            - generic [ref=e52]: •
+          - button "Clap" [disabled] [ref=e53]:
+            - generic [ref=e54]: Clap
+            - generic [ref=e55]: •
+          - button "Crash" [disabled] [ref=e56]:
+            - generic [ref=e57]: Crash
+            - generic [ref=e58]: •
+          - button "Tom1" [disabled] [ref=e59]:
+            - generic [ref=e60]: Tom1
+            - generic [ref=e61]: •
+          - button "Tom2" [disabled] [ref=e62]:
+            - generic [ref=e63]: Tom2
+            - generic [ref=e64]: •
+          - button "Perc1" [disabled] [ref=e65]:
+            - generic [ref=e66]: Perc1
+            - generic [ref=e67]: •
+          - button "Perc2" [disabled] [ref=e68]:
+            - generic [ref=e69]: Perc2
+            - generic [ref=e70]: •
+          - button "Ride" [disabled] [ref=e71]:
+            - generic [ref=e72]: Ride
+            - generic [ref=e73]: •
+          - button "Shaker" [disabled] [ref=e74]:
+            - generic [ref=e75]: Shaker
+            - generic [ref=e76]: •
+          - button "Cowbell" [disabled] [ref=e77]:
+            - generic [ref=e78]: Cowbell
+            - generic [ref=e79]: •
+          - button "Conga" [disabled] [ref=e80]:
+            - generic [ref=e81]: Conga
+            - generic [ref=e82]: •
+          - button "Bongo" [disabled] [ref=e83]:
+            - generic [ref=e84]: Bongo
+            - generic [ref=e85]: •
+          - button "Misc" [disabled] [ref=e86]:
+            - generic [ref=e87]: Misc
+            - generic [ref=e88]: •
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - generic [ref=e91]: "Audio:"
+            - generic [ref=e92]: Loading...
+          - generic [ref=e93]:
+            - generic [ref=e94]: "Kit:"
+            - generic [ref=e95]: None
+        - generic [ref=e96]:
+          - paragraph [ref=e97]: Click the pads to trigger drum sounds
+          - paragraph [ref=e98]: "Use keyboard keys: Q-R, A-F, Z-V, 1-4"
+          - paragraph [ref=e99]: Click anywhere to enable audio
+    - contentinfo "Audio transport controls" [ref=e100]:
+      - toolbar "Audio transport controls" [ref=e103]:
+        - group "Playback controls" [ref=e104]:
+          - button "Start playback" [disabled]:
+            - img: play_arrow
+          - button "Start recording" [disabled]:
+            - img: fiber_manual_record
+        - group "Tempo controls" [ref=e105]:
+          - generic [ref=e106]: BPM
+          - generic [ref=e107]:
+            - 'generic "Current tempo: 120 beats per minute" [ref=e108]': "120"
+            - 'button "Tap tempo. Current: 120 BPM" [disabled]':
+              - generic: TAP
+          - slider [disabled] [ref=e110]: "120"
+        - group "Swing control" [ref=e111]:
+          - generic [ref=e112]: Swing
+          - generic [ref=e113]: 50%
+          - slider [disabled] [ref=e115]: "50"
+        - group "Metronome controls" [ref=e116]:
+          - generic:
+            - button "Click" [disabled]:
+              - generic:
+                - img: volume_off
+                - generic: Click
+  - generic [ref=e119]:
+    - generic [ref=e121]: "NG8001: 'bf-simple-pad-grid' is not a known element: 1. If 'bf-simple-pad-grid' is an Angular component, then verify that it is included in the '@Component.imports' of this component. 2. If 'bf-simple-pad-grid' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message."
+    - generic [ref=e122]:
+      - text: src
+      - generic [ref=e123] [cursor=pointer]: /app/features/sequencer/sequencer-editor.component.ts:380:10
+    - generic [ref=e124]:
+      - text: Click outside, press
+      - generic [ref=e125]: Esc
+      - text: key, or fix the code to dismiss.
+```

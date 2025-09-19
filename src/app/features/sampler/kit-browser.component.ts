@@ -9,7 +9,6 @@ import {
   OnInit
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgOptimizedImage } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 // Import the KitService and related interfaces from the backup
@@ -490,7 +489,7 @@ export interface KitBrowserConfig {
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, NgOptimizedImage, FormsModule]
+  imports: [CommonModule, FormsModule]
 })
 export class KitBrowserComponent implements OnInit {
   // Injected services

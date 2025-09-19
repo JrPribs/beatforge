@@ -454,14 +454,22 @@ export class MixerPanelComponent {
   constructor() {
     effect(() => {
       if (this.channels().length === 0) {
-        this.mixerService.initializeChannels([
-          { id: 'kick', name: 'Kick' },
-          { id: 'snare', name: 'Snare' },
-          { id: 'hihat', name: 'Hi-Hat' },
-          { id: 'perc', name: 'Perc' }
-        ]);
+        this.initializeDefaultChannels();
       }
     });
+  }
+
+  private async initializeDefaultChannels(): Promise<void> {
+    try {
+      await this.mixerService.initializeChannels([
+        { id: 'kick', name: 'Kick' },
+        { id: 'snare', name: 'Snare' },
+        { id: 'hihat', name: 'Hi-Hat' },
+        { id: 'perc', name: 'Perc' }
+      ]);
+    } catch (error) {
+      console.error('Failed to initialize mixer channels:', error);
+    }
   }
 
   // Channel Events
@@ -538,11 +546,14 @@ export class MixerPanelComponent {
   }
 
   getChannelLevel(channelId: string): number {
-    return this.mixerService.getChannelLevel(channelId);
+    // Get the actual level from the channel data (updated by meter service)
+    const channel = this.mixerService.getChannelById(channelId);
+    return channel?.level || 0;
   }
 
   getMasterLevel(): number {
-    return this.mixerService.getMasterLevel();
+    // Get the actual level from the master data (updated by meter service)
+    return this.master().level || 0;
   }
 
   formatDb(value: number): string {
@@ -563,17 +574,17 @@ export class MixerPanelComponent {
   }
 
   getLevelBarClass(barIndex: number, currentLevel: number): string {
-    // Convert current level (0-100) to dB then to bar index (0-14)
-    const dbLevel = currentLevel > 0 ? 20 * Math.log10(currentLevel / 100) : -60;
-    const normalizedLevel = Math.max(0, Math.min(14, Math.floor((dbLevel + 60) / 4)));
+    // Normalize level to 0-14 range for VU meter display
+    const normalizedLevel = Math.floor((currentLevel / 100) * 14);
 
     if (barIndex > normalizedLevel) {
       return 'level-off';
     }
 
-    if (barIndex < 10) {
+    // Color coding: green (0-9), yellow (10-12), red (13-14)
+    if (barIndex <= 9) {
       return 'level-green';
-    } else if (barIndex < 13) {
+    } else if (barIndex <= 12) {
       return 'level-yellow';
     } else {
       return 'level-red';

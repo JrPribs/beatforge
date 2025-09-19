@@ -1,10 +1,12 @@
-import { Component, ChangeDetectionStrategy, computed, signal, inject, effect } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, signal, inject, effect, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SequencerService, SequencerTrack, SequencerStep } from '../../core/sequencer/sequencer.service';
 import { ArrangementService } from './arrangement.service';
 import { quantizeEvents, DEFAULT_QUANTIZE_OPTIONS, QuantizeOptions, TimingEvent } from './quantize.util';
 import { humanizePattern, HumanizePresets, HumanizeOptions, DEFAULT_HUMANIZE_OPTIONS } from './humanize.util';
+import { PadPlayerService } from '../../core/audio/pad-player.service';
+import { AudioEngineService } from '../../core/audio/audio-engine.service';
 
 interface StepGridCell {
   trackId: string;
@@ -296,6 +298,78 @@ interface RecordedEvent {
           </div>
         </div>
       </div>
+
+      <!-- Pattern Management -->
+      <div class="pattern-management bg-gray-800 rounded-lg p-4 mt-6">
+        <h3 class="text-lg font-medium mb-3">Pattern Management</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Current Pattern</label>
+            <input
+              type="text"
+              [value]="currentPatternName()"
+              (input)="onPatternNameChange($event)"
+              class="w-full px-3 py-2 bg-gray-700 rounded text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Pattern name"
+            />
+          </div>
+
+          <div class="flex items-end gap-2">
+            <button
+              (click)="saveCurrentPattern()"
+              class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              Save Pattern
+            </button>
+            <button
+              (click)="createNewPattern()"
+              class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              New Pattern
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1">Load Pattern</label>
+            <select
+              (change)="onPatternSelect($event)"
+              class="w-full px-2 py-2 bg-gray-700 rounded text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">Select pattern...</option>
+              @for (pattern of Object.keys(savedPatterns()); track pattern) {
+                <option [value]="pattern">{{ pattern }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (Object.keys(savedPatterns()).length > 0) {
+          <div class="saved-patterns mt-4">
+            <h4 class="text-sm font-medium text-gray-300 mb-2">Saved Patterns</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+              @for (patternName of Object.keys(savedPatterns()); track patternName) {
+                <div class="pattern-item bg-gray-700 rounded p-2 flex justify-between items-center">
+                  <button
+                    (click)="loadPattern(patternName)"
+                    class="text-sm text-white hover:text-blue-400 transition-colors flex-1 text-left"
+                    [class.text-blue-400]="currentPatternName() === patternName"
+                  >
+                    {{ patternName }}
+                  </button>
+                  <button
+                    (click)="deletePattern(patternName)"
+                    class="text-red-400 hover:text-red-300 text-xs ml-2"
+                    title="Delete pattern"
+                  >
+                    ×
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
     </div>
   `,
   host: {
@@ -305,10 +379,15 @@ interface RecordedEvent {
     '[attr.aria-label]': '"Sequencer editor with step grid"'
   }
 })
-export class SequencerEditorComponent {
+export class SequencerEditorComponent implements OnInit, OnDestroy {
+  // Make Object available to template
+  readonly Object = Object;
+
   // Inject services
   readonly sequencerService = inject(SequencerService);
   readonly arrangementService = inject(ArrangementService);
+  readonly padPlayerService = inject(PadPlayerService);
+  readonly audioEngine = inject(AudioEngineService);
 
   // Local state
   readonly isRecording = signal(false);
@@ -349,6 +428,10 @@ export class SequencerEditorComponent {
       : 'bg-gray-600 hover:bg-gray-700 text-white focus:ring-gray-500';
   });
 
+  // Pattern save/load state
+  readonly savedPatterns = signal<Record<string, any>>({});
+  readonly currentPatternName = signal('Pattern 1');
+
   constructor() {
     // Auto-quantize recorded events when recording stops
     effect(() => {
@@ -356,14 +439,25 @@ export class SequencerEditorComponent {
         this.quantizeRecordedEvents();
       }
     });
+
+    // Load saved patterns from localStorage
+    this.loadSavedPatterns();
+  }
+
+  ngOnInit(): void {
+    // Initialize if needed
+  }
+
+  ngOnDestroy(): void {
+    this.stop();
   }
 
   // Transport controls
-  togglePlayback(): void {
+  async togglePlayback(): Promise<void> {
     if (this.sequencerService.isPlaying()) {
       this.sequencerService.pause();
     } else {
-      this.sequencerService.play();
+      await this.sequencerService.play();
     }
   }
 
@@ -527,9 +621,30 @@ export class SequencerEditorComponent {
   }
 
   applyHumanizeToPattern(): void {
-    // This would apply humanization to the current pattern
-    // Implementation depends on how you want to apply the humanization
-    console.log('Applying humanization with options:', this.humanizeOptions());
+    const tracks = this.sequencerService.tracks();
+    const options = this.humanizeOptions();
+    const bpm = this.sequencerService.bpm();
+
+    tracks.forEach(track => {
+      const activeSteps = track.pattern.steps
+        .filter(step => step.active)
+        .map(step => ({
+          position: step.position,
+          velocity: step.velocity,
+          active: step.active
+        }));
+
+      const humanizedSteps = humanizePattern(activeSteps, bpm, options);
+
+      // Apply humanized velocities back to the pattern
+      humanizedSteps.forEach(humanizedStep => {
+        this.sequencerService.setStepVelocity(
+          track.id,
+          humanizedStep.position,
+          humanizedStep.velocity
+        );
+      });
+    });
   }
 
   // Quantize controls
@@ -569,12 +684,113 @@ export class SequencerEditorComponent {
       this.quantizeOptions()
     );
 
-    // Convert quantized events back to sequencer steps
-    // This is a simplified implementation
-    console.log('Quantized events:', quantizedEvents);
+    // Apply quantized events to the sequencer pattern
+    quantizedEvents.forEach(event => {
+      const track = this.sequencerService.tracks().find(t => t.id === event.trackId);
+      if (track) {
+        // Calculate step position from timestamp
+        const beatDuration = (60 / this.sequencerService.bpm()) * 1000;
+        const stepDuration = beatDuration / 4;
+        const stepPosition = Math.floor(event.quantizedTimestamp / stepDuration) % this.sequencerService.masterLength();
+
+        // Activate the step and set velocity
+        const currentStep = track.pattern.steps.find(s => s.position === stepPosition);
+        if (currentStep && !currentStep.active) {
+          this.sequencerService.toggleStep(track.id, stepPosition);
+        }
+        this.sequencerService.setStepVelocity(track.id, stepPosition, event.velocity);
+      }
+    });
 
     // Clear recorded events after quantization
     this.recordedEvents.set([]);
+  }
+
+  // Event handlers
+  onPatternNameChange(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    this.currentPatternName.set(target.value);
+  }
+
+  onPatternSelect(event: Event): void {
+    const target = event.target as HTMLSelectElement;
+    const value = target.value;
+    if (value) {
+      this.loadPattern(value);
+    }
+  }
+
+  // Pattern save/load functionality
+  saveCurrentPattern(): void {
+    const state = this.sequencerService.getState();
+    const patternData = {
+      tracks: state.tracks,
+      bpm: state.bpm,
+      masterLength: state.masterLength,
+      swing: state.swing,
+      savedAt: new Date().toISOString()
+    };
+
+    const patterns = this.savedPatterns();
+    patterns[this.currentPatternName()] = patternData;
+    this.savedPatterns.set({ ...patterns });
+
+    // Save to localStorage
+    localStorage.setItem('beatforge-patterns', JSON.stringify(patterns));
+  }
+
+  loadPattern(patternName: string): void {
+    const patterns = this.savedPatterns();
+    const patternData = patterns[patternName];
+
+    if (patternData) {
+      this.sequencerService.loadState(patternData);
+      this.currentPatternName.set(patternName);
+    }
+  }
+
+  deletePattern(patternName: string): void {
+    const patterns = this.savedPatterns();
+    delete patterns[patternName];
+    this.savedPatterns.set({ ...patterns });
+
+    // Update localStorage
+    localStorage.setItem('beatforge-patterns', JSON.stringify(patterns));
+  }
+
+  createNewPattern(): void {
+    const newName = `Pattern ${Object.keys(this.savedPatterns()).length + 1}`;
+    this.currentPatternName.set(newName);
+
+    // Clear current pattern
+    this.sequencerService.tracks().forEach(track => {
+      this.sequencerService.clearPattern(track.id);
+    });
+  }
+
+  private loadSavedPatterns(): void {
+    try {
+      const saved = localStorage.getItem('beatforge-patterns');
+      if (saved) {
+        this.savedPatterns.set(JSON.parse(saved));
+      }
+    } catch (error) {
+      console.warn('Failed to load saved patterns:', error);
+    }
+  }
+
+  // Pattern recording from pad grid
+  onPadTrigger(padId: string, velocity: number): void {
+    if (this.isRecording()) {
+      // Find the track for this pad
+      const track = this.sequencerService.getTrackBySampleName(padId);
+      if (track) {
+        this.sequencerService.recordPadTrigger(track.id, Math.round(velocity * 127));
+      }
+    }
+
+    // Always trigger the audio
+    this.padPlayerService.triggerPad(padId, velocity);
   }
 
   // Keyboard shortcuts
@@ -588,6 +804,9 @@ export class SequencerEditorComponent {
     } else if (event.code === 'Escape') {
       event.preventDefault();
       this.stop();
+    } else if (event.ctrlKey && event.code === 'KeyS') {
+      event.preventDefault();
+      this.saveCurrentPattern();
     }
   }
 }

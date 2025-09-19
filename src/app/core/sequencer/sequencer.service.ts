@@ -1,5 +1,8 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect, inject, OnDestroy } from '@angular/core';
 import * as _ from 'lodash';
+import { AudioEngineService } from '../audio/audio-engine.service';
+import { PadPlayerService } from '../audio/pad-player.service';
+import * as Tone from 'tone';
 
 export interface SequencerStep {
   id: string;
@@ -54,7 +57,7 @@ const MAX_TRACKS = 16;
 @Injectable({
   providedIn: 'root'
 })
-export class SequencerService {
+export class SequencerService implements OnDestroy {
   // Core state
   private readonly _isPlaying = signal(false);
   private readonly _currentStep = signal(0);
@@ -108,6 +111,11 @@ export class SequencerService {
 
   // Playback timer
   private playbackTimer: number | null = null;
+  private toneLoop: Tone.Loop | null = null;
+
+  // Injected services
+  private readonly audioEngine = inject(AudioEngineService);
+  private readonly padPlayer = inject(PadPlayerService);
 
   constructor() {
     // Initialize with default tracks
@@ -182,12 +190,26 @@ export class SequencerService {
   /**
    * Start playback
    */
-  play(): void {
+  async play(): Promise<void> {
     if (this._isPlaying()) return;
 
-    this._isPlaying.set(true);
-    this._currentStep.set(0);
-    this.scheduleNextStep();
+    try {
+      // Ensure audio engine is ready
+      if (!this.audioEngine.isInitialized()) {
+        await this.audioEngine.initialize();
+      }
+
+      if (!this.audioEngine.canPlay()) {
+        await this.audioEngine.start();
+      }
+
+      this._isPlaying.set(true);
+      this._currentStep.set(0);
+      this.startToneTransport();
+    } catch (error) {
+      console.error('Failed to start sequencer playback:', error);
+      this._isPlaying.set(false);
+    }
   }
 
   /**
@@ -196,6 +218,7 @@ export class SequencerService {
   stop(): void {
     this._isPlaying.set(false);
     this._currentStep.set(0);
+    this.stopToneTransport();
 
     if (this.playbackTimer) {
       clearTimeout(this.playbackTimer);
@@ -208,6 +231,7 @@ export class SequencerService {
    */
   pause(): void {
     this._isPlaying.set(false);
+    this.stopToneTransport();
 
     if (this.playbackTimer) {
       clearTimeout(this.playbackTimer);
@@ -218,11 +242,19 @@ export class SequencerService {
   /**
    * Resume playback
    */
-  resume(): void {
+  async resume(): Promise<void> {
     if (this._isPlaying()) return;
 
-    this._isPlaying.set(true);
-    this.scheduleNextStep();
+    try {
+      if (!this.audioEngine.canPlay()) {
+        await this.audioEngine.start();
+      }
+
+      this._isPlaying.set(true);
+      this.startToneTransport();
+    } catch (error) {
+      console.error('Failed to resume sequencer playback:', error);
+    }
   }
 
   /**
@@ -544,5 +576,125 @@ export class SequencerService {
 
     // Always stop playback when loading state
     this.stop();
+  }
+
+  /**
+   * Start Tone.js transport-based playback
+   */
+  private startToneTransport(): void {
+    this.stopToneTransport(); // Clean up any existing loop
+
+    // Set transport BPM
+    Tone.getTransport().bpm.value = this.bpm();
+
+    // Create loop for step scheduling
+    this.toneLoop = new Tone.Loop((time) => {
+      this.onTransportStep(time);
+    }, '16n'); // 16th note intervals
+
+    this.toneLoop.start();
+    Tone.getTransport().start();
+  }
+
+  /**
+   * Stop Tone.js transport
+   */
+  private stopToneTransport(): void {
+    if (this.toneLoop) {
+      this.toneLoop.stop();
+      this.toneLoop.dispose();
+      this.toneLoop = null;
+    }
+
+    if (Tone.getTransport().state === 'started') {
+      Tone.getTransport().stop();
+    }
+  }
+
+  /**
+   * Handle transport step event
+   */
+  private onTransportStep(time: number): void {
+    if (!this._isPlaying()) return;
+
+    const currentPos = this._currentStep();
+
+    // Trigger active steps on current position
+    this.triggerStepsAtPosition(currentPos, time);
+
+    // Advance to next step
+    const nextStep = (currentPos + 1) % this.masterLength();
+    this._currentStep.set(nextStep);
+
+    // Stop at end of pattern if looping is disabled
+    if (nextStep === 0) {
+      // For now, we'll continue looping
+      // In the future, we can add a loop mode setting
+    }
+  }
+
+  /**
+   * Trigger all active steps at the given position
+   */
+  private triggerStepsAtPosition(position: number, time: number): void {
+    const playableTracks = this.playableTracks();
+
+    playableTracks.forEach(track => {
+      const step = track.pattern.steps.find(s =>
+        s.position === position &&
+        s.active &&
+        this.shouldTriggerStep(s)
+      );
+
+      if (step) {
+        // Trigger the pad through PadPlayerService
+        const velocity = step.velocity / 127; // Convert to 0-1 range
+        this.padPlayer.triggerPad(track.sampleName, velocity, time);
+      }
+    });
+  }
+
+  /**
+   * Record pad trigger for real-time recording
+   */
+  recordPadTrigger(trackId: string, velocity: number): void {
+    if (!this._isPlaying()) return;
+
+    const currentPos = this._currentStep();
+
+    // Find the track and toggle the step
+    const track = this._tracks().find(t => t.id === trackId);
+    if (track) {
+      this.toggleStep(trackId, currentPos);
+
+      // Update velocity if step was activated
+      const step = track.pattern.steps.find(s => s.position === currentPos);
+      if (step?.active) {
+        this.setStepVelocity(trackId, currentPos, velocity);
+      }
+    }
+  }
+
+  /**
+   * Get track by sample name (for pad triggering)
+   */
+  getTrackBySampleName(sampleName: string): SequencerTrack | null {
+    return this._tracks().find(track => track.sampleName === sampleName) || null;
+  }
+
+  /**
+   * Cleanup resources
+   */
+  ngOnDestroy(): void {
+    this.stop();
+    this.stopToneTransport();
+  }
+
+  /**
+   * Set current step position (for external control)
+   */
+  setCurrentStep(step: number): void {
+    const clampedStep = Math.max(0, Math.min(this.masterLength() - 1, step));
+    this._currentStep.set(clampedStep);
   }
 }

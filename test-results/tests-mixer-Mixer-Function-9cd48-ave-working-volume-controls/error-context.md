@@ -1,0 +1,58 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - link "Skip to main content" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner "Main navigation" [ref=e5]:
+    - navigation "Main navigation" [ref=e7]:
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e11]: BF
+          - heading "BeatForge Pro" [level=1] [ref=e12]
+        - tablist "Application sections" [ref=e13]:
+          - tab "Beat pads section - trigger drum samples" [active] [ref=e14]:
+            - generic [ref=e15]:
+              - generic [ref=e16]: 🥁
+              - generic [ref=e17]: Pads
+              - generic [ref=e18]: "1"
+          - tab "Sequencer section - create and edit patterns" [ref=e19]:
+            - generic [ref=e20]:
+              - generic [ref=e21]: 🎵
+              - generic [ref=e22]: Sequencer
+              - generic [ref=e23]: "2"
+          - tab "Mixer section - adjust levels and effects" [selected] [ref=e24]:
+            - generic [ref=e25]:
+              - generic [ref=e26]: 🎚️
+              - generic [ref=e27]: Mixer
+              - generic [ref=e28]: "3"
+        - button "Open settings menu" [ref=e29]:
+          - img
+  - main "Main application content" [ref=e32]:
+    - generic [ref=e35]:
+      - heading "Coming Soon" [level=2] [ref=e36]
+      - paragraph [ref=e37]: This feature is under development
+  - contentinfo "Audio transport controls" [ref=e38]:
+    - toolbar "Audio transport controls" [ref=e41]:
+      - group "Playback controls" [ref=e42]:
+        - button "Start playback" [ref=e43] [cursor=pointer]:
+          - img [ref=e44] [cursor=pointer]: play_arrow
+        - button "Start recording" [ref=e47] [cursor=pointer]:
+          - img [ref=e48] [cursor=pointer]: fiber_manual_record
+      - group "Tempo controls" [ref=e51]:
+        - generic [ref=e52]: BPM
+        - generic [ref=e53]:
+          - 'generic "Current tempo: 120 beats per minute" [ref=e54]': "120"
+          - 'button "Tap tempo. Current: 120 BPM" [ref=e55]':
+            - generic [ref=e56]: TAP
+        - slider [ref=e60] [cursor=pointer]: "120"
+      - group "Swing control" [ref=e61]:
+        - generic [ref=e62]: Swing
+        - generic [ref=e63]: 50%
+        - slider [ref=e65] [cursor=pointer]: "50"
+      - group "Metronome controls" [ref=e66]:
+        - button "Click" [ref=e68] [cursor=pointer]:
+          - generic [ref=e69] [cursor=pointer]:
+            - img [ref=e70] [cursor=pointer]: volume_off
+            - generic [ref=e71] [cursor=pointer]: Click
+```

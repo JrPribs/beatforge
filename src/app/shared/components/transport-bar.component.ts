@@ -4,7 +4,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { DecimalPipe } from '@angular/common';
 
 export interface TransportState {
   isPlaying: boolean;
@@ -366,8 +365,7 @@ export interface TransportState {
     MatIconModule,
     MatSliderModule,
     MatButtonToggleModule,
-    MatTooltipModule,
-    DecimalPipe
+    MatTooltipModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

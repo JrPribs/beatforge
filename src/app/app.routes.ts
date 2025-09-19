@@ -12,7 +12,7 @@ export const routes: Routes = [
   },
   {
     path: 'mixer',
-    loadComponent: () => import('./shared/components/placeholder.component').then(m => m.PlaceholderComponent)
+    loadComponent: () => import('./features/mixer/mixer-panel.component').then(m => m.MixerPanelComponent)
   },
   {
     path: 'kits',

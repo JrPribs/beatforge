@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, inject, computed, signal, effect } from '@angular/core';
 import { SequencerEditorComponent } from './sequencer-editor.component';
 import { TransportBarComponent, TransportState } from '../../shared/components/transport-bar.component';
+import { SimplePadGridComponent } from '../beat-pads/simple-pad-grid.component';
 import { SequencerService } from '../../core/sequencer/sequencer.service';
 import { AudioEngineService } from '../../core/audio/audio-engine.service';
 import { PadPlayerService } from '../../core/audio/pad-player.service';
@@ -60,6 +61,30 @@ import { PadPlayerService } from '../../core/audio/pad-player.service';
       <!-- Sequencer Editor -->
       <app-sequencer-editor />
 
+      <!-- Recording Pad Grid -->
+      @if (isRecording()) {
+        <div class="recording-section bg-gray-800 border border-yellow-500 rounded-lg p-4 mt-4">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-yellow-400">Recording Mode Active</h3>
+            <div class="recording-indicator flex items-center gap-2">
+              <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+              <span class="text-sm text-yellow-300">Playing pads will record to current step</span>
+            </div>
+          </div>
+
+          <bf-simple-pad-grid
+            (padTriggered)="onPadTriggeredForRecording($event)"
+            class="recording-pad-grid"
+          ></bf-simple-pad-grid>
+
+          <div class="recording-instructions mt-3 text-sm text-gray-400">
+            <p>• Trigger pads to record into the current step position</p>
+            <p>• Use transport controls above to start/stop playback</p>
+            <p>• Recording automatically quantizes to the grid</p>
+          </div>
+        </div>
+      }
+
       <!-- Status Bar -->
       <div class="status-bar mt-4 p-3 bg-gray-800 rounded-lg">
         <div class="flex items-center justify-between text-sm text-gray-400">
@@ -99,7 +124,7 @@ import { PadPlayerService } from '../../core/audio/pad-player.service';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SequencerEditorComponent, TransportBarComponent]
+  imports: [SequencerEditorComponent, TransportBarComponent, SimplePadGridComponent]
 })
 export class SequencerEditorContainerComponent {
   // Inject services
@@ -216,20 +241,31 @@ export class SequencerEditorContainerComponent {
    * Map sequencer track to pad ID
    */
   private mapTrackToPad(track: any): string | null {
-    // Simple mapping based on track sample name
-    // This could be made more sophisticated with proper routing
-    const sampleNameToPad: Record<string, string> = {
-      'kick': 'pad-0',
-      'snare': 'pad-1',
-      'hihat-closed': 'pad-2',
-      'hihat-open': 'pad-3',
-      'crash': 'pad-4',
-      'ride': 'pad-5',
-      'tom-high': 'pad-6',
-      'tom-mid': 'pad-7'
-    };
+    // Direct mapping using sample name as pad ID
+    return track.sampleName || null;
+  }
 
-    return sampleNameToPad[track.sampleName] || null;
+  /**
+   * Handle pad triggers during recording
+   */
+  onPadTriggeredForRecording(event: { padId: string; velocity: number }): void {
+    if (!this.isRecording() || !this.sequencerService.isPlaying()) {
+      return;
+    }
+
+    // Find the track that matches this pad sample
+    const track = this.sequencerService.getTrackBySampleName(event.padId);
+    if (track) {
+      // Record the pad hit at the current step
+      this.sequencerService.recordPadTrigger(
+        track.id,
+        Math.round(event.velocity * 127)
+      );
+
+      console.log(`Recorded ${event.padId} on track ${track.id} at step ${this.sequencerService.currentStep()}`);
+    } else {
+      console.warn(`No track found for pad ${event.padId}`);
+    }
   }
 
   // Transport control handlers
@@ -244,7 +280,7 @@ export class SequencerEditorContainerComponent {
       if (this.sequencerService.isPlaying()) {
         this.sequencerService.pause();
       } else {
-        this.sequencerService.play();
+        await this.sequencerService.play();
       }
 
       this._errorMessage.set(null);
@@ -263,7 +299,7 @@ export class SequencerEditorContainerComponent {
     }
   }
 
-  onRecord(): void {
+  async onRecord(): Promise<void> {
     try {
       if (this._isRecording()) {
         // Stop recording
@@ -273,7 +309,7 @@ export class SequencerEditorContainerComponent {
         this._isRecording.set(true);
         // If not playing, start playback too
         if (!this.sequencerService.isPlaying()) {
-          this.onPlay();
+          await this.onPlay();
         }
       }
     } catch (error) {

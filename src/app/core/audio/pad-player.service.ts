@@ -2,6 +2,7 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import * as Tone from 'tone';
 import { AudioEngineService } from './audio-engine.service';
 import { AudioErrorHandlerService } from './audio-error-handler.service';
+import { MixerService } from '../mixer/mixer.service';
 import {
   PadConfig,
   PadTriggerEvent,
@@ -25,6 +26,7 @@ import {
 export class PadPlayerService {
   private readonly audioEngine = inject(AudioEngineService);
   private readonly errorHandler = inject(AudioErrorHandlerService);
+  private readonly mixerService = inject(MixerService);
 
   // Signals for reactive state
   private readonly _currentKit = signal<DrumKit | null>(null);
@@ -77,6 +79,9 @@ export class PadPlayerService {
 
       // Set up choke groups
       this.setupChokeGroups(kit);
+
+      // Setup mixer channels for each pad
+      await this.setupMixerChannels(kit);
 
       this._currentKit.set(kit);
       this._isLoading.set(false);
@@ -206,7 +211,8 @@ export class PadPlayerService {
       const player = new Tone.Player(audioUrl);
       player.connect(this.audioEngine.getMasterGain()!);
 
-      await Tone.loaded();
+      // Wait for the specific player to load
+      await player.load(audioUrl);
 
       // Replace the existing player
       const oldPlayer = this.padPlayers.get(padId);
@@ -253,7 +259,7 @@ export class PadPlayerService {
       if (!audioBuffer) {
         // Load and cache the sample
         const player = new Tone.Player(pad.audioUrl);
-        await Tone.loaded();
+        await player.load(pad.audioUrl);
         audioBuffer = player.buffer.get() as AudioBuffer;
         this.sampleCache.set(pad.audioUrl, audioBuffer);
         player.dispose(); // Dispose temporary player
@@ -261,7 +267,15 @@ export class PadPlayerService {
 
       // Create the actual player for this pad
       const player = new Tone.Player(pad.audioUrl);
-      player.connect(this.audioEngine.getMasterGain()!);
+
+      // Connect to mixer channel instead of directly to master
+      const mixerInput = this.mixerService.getChannelInput(pad.id);
+      if (mixerInput) {
+        player.connect(mixerInput);
+      } else {
+        // Fallback to direct connection if mixer channel not available
+        player.connect(this.audioEngine.getMasterGain()!);
+      }
 
       // Apply pad configuration
       this.applyPadConfig(player, pad);
@@ -344,9 +358,32 @@ export class PadPlayerService {
   }
 
   /**
+   * Setup mixer channels for drum kit pads
+   */
+  protected async setupMixerChannels(kit: DrumKit): Promise<void> {
+    try {
+      // Create mixer channels for each pad
+      for (const pad of kit.pads) {
+        await this.mixerService.addChannel(pad.id, pad.name || pad.id);
+      }
+      console.log(`Setup mixer channels for kit: ${kit.name}`);
+    } catch (error) {
+      console.error('Failed to setup mixer channels:', error);
+    }
+  }
+
+  /**
    * Clear the current kit and dispose of resources
    */
   private async clearCurrentKit(): Promise<void> {
+    // Remove mixer channels for the current kit
+    const currentKit = this.currentKit();
+    if (currentKit) {
+      currentKit.pads.forEach(pad => {
+        this.mixerService.removeChannel(pad.id);
+      });
+    }
+
     // Dispose of all players
     this.padPlayers.forEach(player => {
       try {
