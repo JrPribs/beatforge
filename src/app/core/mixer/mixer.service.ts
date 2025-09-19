@@ -333,7 +333,7 @@ export class MixerService {
   /**
    * Convert volume percentage to dB
    */
-  private volumeToDb(volume: number): number {
+  volumeToDb(volume: number): number {
     if (volume === 0) return -Infinity;
     return 20 * Math.log10(volume / 100);
   }
