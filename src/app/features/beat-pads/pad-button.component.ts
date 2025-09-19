@@ -102,7 +102,7 @@ export class PadButtonComponent {
   });
 
   readonly ariaLabel = computed(() =>
-    `Pad ${this.config().id}: ${this.config().label}${this.config().sample ? ' - ' + this.config().sample.name : ''}`
+    `Pad ${this.config().id}: ${this.config().label}${this.config().sample ? ' - ' + this.config()?.sample?.name : ''}`
   );
 
   readonly velocityOpacity = computed(() => {

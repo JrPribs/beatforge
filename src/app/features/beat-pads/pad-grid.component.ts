@@ -310,7 +310,7 @@ export class PadGridComponent implements OnInit, OnDestroy {
     const tagName = activeElement.tagName.toLowerCase();
     const type = (activeElement as HTMLInputElement).type?.toLowerCase();
 
-    return (
+    return !!(
       tagName === 'input' ||
       tagName === 'textarea' ||
       tagName === 'select' ||
